@@ -103,6 +103,57 @@ const skillGroups = [
   },
 ];
 
+const recommendations = [
+  {
+    name: "Dragos Pop",
+    initials: "DP",
+    quote:
+      "I worked with Kashish for several years on GetApp in GDM and he was a very reliable engineer who helped on everything from big projects to small bugs and quick fixes. Highly recommend him to any company!",
+  },
+  {
+    name: "Hazel Watts",
+    initials: "HW",
+    quote:
+      "Kashish is a dynamic and hungry engineer, ready and willing to take on any of the challenges he faces. Adopting new technologies, work flows and products is not an issue to Kashish, he takes on all of the challenges with gusto. His positive attitude and calm demeanour along with his strong collaboration and communication skills mean that he is a reliable member of any team.",
+  },
+  {
+    name: "Vineet Sahu",
+    initials: "VS",
+    quote:
+      "I had the pleasure of working with Kashish Bhutani at MetaDesign Solutions, and he is truly an outstanding professional. Kashish combines strong technical expertise with a creative mindset, consistently delivering high-quality results. He is a fantastic collaborator, always ready to offer support and share his insights with the team.",
+  },
+  {
+    name: "Fernando Lima",
+    initials: "FL",
+    quote:
+      "Working with Kashish was simply incredible, from his technical knowledge to sorting out any type of issue we had with our stack, he was the best mate! He has definitely proven experience working with Ruby, Sinatra, Cloud and a lot of other interesting skills. He’s a very consistent team player and always wanted to support other peers.",
+  },
+  {
+    name: "Lucas Sugunoshita",
+    initials: "LS",
+    quote:
+      "Kashish has demonstrated a highly inquisitive approach to his work, consistently seeking a thorough understanding of the context and objectives behind each task. He does this with a great deal of respect for others, showcasing professionalism and the qualities of an excellent team player.",
+  },
+  {
+    name: "Charlene Moreno",
+    initials: "CM",
+    quote:
+      "Kashish consistently impressed me with his technical expertise, problem-solving skills, and collaborative spirit. As a software engineer, Kashish brought innovative solutions and a deep understanding of the systems we worked on, always ensuring that the technical aspects aligned with our CRM objectives.",
+  },
+  {
+    name: "Rahul Singh",
+    initials: "RS",
+    quote:
+      "Kashish is an excellent resource, and a master at web programming has been a real gem to clients and contacts. He is a professional, helpful, and positive person. He makes sure all the deadlines meet and that also with the highest standards. He is a hardworking and dedicated person who will complete your project in a given time frame.",
+  },
+  {
+    name: "Gursimranjit Singh",
+    initials: "GS",
+    quote:
+      "We’ve joined our hands on several projects, and Kashish is one of the best people I had as a colleague. I highly recommend his expertise to any person who's looking for a Full Stack Developer. His ability to tackle any problem is remarkable and with a warm smile. Kashish would become an appreciated member of any team.",
+  },
+];
+
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const cvHref = `${basePath}/Kashish_Bhutani_CV.pdf`;
 
@@ -136,6 +187,7 @@ export default function Home() {
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
             <a href="#skills">Skills</a>
+            <a href="#recommendations">Recommendations</a>
             <a className="nav-contact" href="#contact">Let&apos;s talk</a>
           </div>
         </nav>
@@ -302,6 +354,41 @@ export default function Home() {
             <strong>GATE Qualified</strong>
             <p>Graduate Aptitude Test in Engineering · 2019</p>
           </div>
+        </div>
+      </section>
+
+      <section className="section recommendations-section" id="recommendations">
+        <div className="shell">
+          <div className="section-heading recommendations-heading">
+            <div>
+              <p className="kicker">LinkedIn recommendations</p>
+              <h2>Trusted by the people I&apos;ve built with.</h2>
+            </div>
+            <p>Selected endorsements from colleagues and collaborators across product engineering, platform modernization, and client delivery.</p>
+          </div>
+
+          <div className="recommendations-grid">
+            {recommendations.map((recommendation, index) => (
+              <figure className="recommendation-card" key={recommendation.name}>
+                <div className="recommendation-top">
+                  <span className="recommendation-number">0{index + 1}</span>
+                  <span className="recommendation-source">LinkedIn</span>
+                </div>
+                <blockquote>“{recommendation.quote}”</blockquote>
+                <figcaption>
+                  <span className="recommendation-avatar" aria-hidden="true">{recommendation.initials}</span>
+                  <span>
+                    <strong>{recommendation.name}</strong>
+                    <small>Professional recommendation</small>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <a className="text-link recommendations-link" href="https://www.linkedin.com/in/kashish-bhutani/" target="_blank" rel="noreferrer">
+            View profile on LinkedIn <ExternalIcon />
+          </a>
         </div>
       </section>
 
