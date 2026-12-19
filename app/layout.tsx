@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://kashishbhutani.github.io/portfolio/"),
   title: "Kashish Bhutani — Senior Full-Stack Engineer",
   description:
-    "Senior Full-Stack Engineer building scalable SaaS platforms with Ruby on Rails, React, Next.js, TypeScript, AWS, and distributed systems.",
+    "Kashish Bhutani builds SaaS and e-commerce products with Ruby on Rails, React, Next.js, and AWS. Currently at Articore Group, working across Redbubble and TeePublic.",
   keywords: [
     "Kashish Bhutani",
     "Senior Software Engineer",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kashish Bhutani — Senior Full-Stack Engineer",
     description:
-      "Backend-first full-stack engineering across SaaS, platform modernization, search, and cloud systems.",
+      "Full-stack engineering across SaaS and e-commerce, with depth in Rails, backend architecture, platform modernization, and production reliability.",
     type: "website",
   },
   alternates: {

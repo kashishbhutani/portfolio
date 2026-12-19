@@ -1,6 +1,21 @@
 const projects = [
   {
     number: "01",
+    company: "Articore Group · Redbubble & TeePublic",
+    title: "Building the experience from discovery to checkout",
+    summary:
+      "Building and scaling applications across two global marketplaces connecting independent artists with customers through print-on-demand merchandise.",
+    impact:
+      "Contributing to design systems, checkout and payment workflows, product experimentation, performance, and production reliability, alongside technical design, mentoring, and hiring.",
+    tags: ["Rails", "React", "TypeScript", "AWS", "Braintree", "Datadog"],
+    href: "https://www.redbubble.com/",
+    linkLabel: "Visit Redbubble",
+    secondaryHref: "https://www.teepublic.com/",
+    secondaryLabel: "Visit TeePublic",
+    featured: true,
+  },
+  {
+    number: "02",
     company: "Gartner Digital Markets",
     title: "Modernizing GetApp while keeping product delivery moving",
     summary:
@@ -10,10 +25,10 @@ const projects = [
     tags: ["Ruby", "Rails", "Next.js", "Kafka", "Elasticsearch", "AWS"],
     href: "https://www.getapp.com/",
     linkLabel: "Visit GetApp",
-    featured: true,
+    featured: false,
   },
   {
-    number: "02",
+    number: "03",
     company: "G2 · Software Advice",
     title: "Reworking delivery around Vercel and GraphQL",
     summary:
@@ -26,7 +41,7 @@ const projects = [
     featured: false,
   },
   {
-    number: "03",
+    number: "04",
     company: "MetaDesign · FINLEX",
     title: "Evolving a multi-service commercial insurance platform",
     summary:
@@ -39,7 +54,7 @@ const projects = [
     featured: false,
   },
   {
-    number: "04",
+    number: "05",
     company: "MetaDesign · ShivYog",
     title: "Building a payments-enabled event platform from scratch",
     summary:
@@ -56,10 +71,10 @@ const projects = [
 const experience = [
   {
     period: "Jul 2026 — Present",
-    role: "Software Engineer (Mid Level)",
-    company: "Articore",
+    role: "Full Stack Engineer",
+    company: "Articore Group (Redbubble & TeePublic)",
     copy:
-      "Backend-heavy full-stack engineering across Rails, React, TypeScript, Elasticsearch, Kafka, and GraphQL as an early India engineering hire.",
+      "Building across Redbubble and TeePublic: solution design, checkout and payments, design systems, conversion experiments, performance, and reliability. Contributing to code reviews, engineering mentorship, and technical hiring.",
   },
   {
     period: "Feb 2026 — May 2026",
@@ -99,7 +114,15 @@ const skillGroups = [
   },
   {
     label: "Cloud & quality",
-    skills: ["AWS", "GCP", "Docker", "Kubernetes", "Heroku", "RSpec", "Cucumber", "Cypress", "Datadog"],
+    skills: ["AWS", "GCP", "Docker", "Kubernetes", "Heroku", "RSpec", "Cucumber", "Jest", "Cypress", "Datadog", "New Relic", "PostHog"],
+  },
+  {
+    label: "Commerce & experimentation",
+    skills: ["Braintree", "Payment workflows", "A/B testing", "Amplitude", "Flipper", "Design systems"],
+  },
+  {
+    label: "AI-assisted engineering",
+    skills: ["Claude", "Codex", "ChatGPT", "GitHub Copilot", "OpenCode", "PR automation"],
   },
 ];
 
@@ -185,6 +208,7 @@ export default function Home() {
           </a>
           <div className="nav-links">
             <a href="#work">Work</a>
+            <a href="#about">About</a>
             <a href="#experience">Experience</a>
             <a href="#skills">Skills</a>
             <a href="#recommendations">Recommendations</a>
@@ -195,9 +219,10 @@ export default function Home() {
         <div className="hero-content shell">
           <div className="hero-copy">
             <div className="eyebrow"><span /> Senior Full-Stack Engineer · New Delhi</div>
-            <h1>I build the systems behind products people trust.</h1>
+            <h1>Kashish Bhutani</h1>
+            <p className="hero-statement">Thoughtful systems. Useful products.</p>
             <p className="hero-lede">
-              Backend-first product engineering with Ruby on Rails, React, Next.js, TypeScript, AWS, and distributed systems—spanning architecture, modernization, reliability, and delivery.
+              I build SaaS and e-commerce products with Ruby on Rails, React, Next.js, and AWS. Currently at Articore Group, working across Redbubble and TeePublic.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">Explore selected work <ArrowIcon /></a>
@@ -210,35 +235,26 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="system-card" aria-label="Engineering profile visual">
-            <div className="system-card-top">
-              <span>ENGINEERING PROFILE</span>
-              <span className="live-dot"><i /> ACTIVE</span>
-            </div>
-            <div className="system-orbit">
-              <span className="orbit orbit-one" />
-              <span className="orbit orbit-two" />
-              <div className="core-node"><strong>KB</strong><small>PRODUCT<br />ENGINEERING</small></div>
-              <div className="tech-node node-rails">Rails</div>
-              <div className="tech-node node-react">React</div>
-              <div className="tech-node node-aws">AWS</div>
-              <div className="tech-node node-data">Kafka</div>
-            </div>
-            <div className="system-card-bottom">
-              <div><strong>7+</strong><span>years building</span></div>
-              <div><strong>2019</strong><span>production since</span></div>
-              <div><strong>∞</strong><span>learning loop</span></div>
-            </div>
-          </div>
         </div>
       </section>
 
       <section className="signal-strip" aria-label="Career snapshot">
         <div className="shell signal-grid">
-          <div><strong>7+</strong><span>Years in software engineering</span></div>
-          <div><strong>4</strong><span>Product organizations</span></div>
-          <div><strong>7</strong><span>Customer-facing products</span></div>
-          <div><strong>01</strong><span>Backend-first mindset</span></div>
+          <div><strong>Since 2019</strong><span>Building production software</span></div>
+          <div><strong>Rails + React</strong><span>Backend depth, full-stack delivery</span></div>
+          <div><strong>SaaS + commerce</strong><span>Products across industries</span></div>
+          <div><strong>New Delhi</strong><span>Based in India</span></div>
+        </div>
+      </section>
+
+      <section className="section about-section" id="about">
+        <div className="shell about-layout">
+          <div><p className="kicker">About me</p><h2>A backend foundation.<br />A product perspective.</h2></div>
+          <div className="about-copy">
+            <p>I&apos;m Kashish, a full-stack engineer based in New Delhi. Since 2019, I&apos;ve worked on software discovery, commercial insurance, event registration, and global e-commerce platforms.</p>
+            <p>My strongest ground is Ruby on Rails and backend architecture. I also work across React, Next.js, APIs, and cloud infrastructure to take a feature from solution design through release and production monitoring.</p>
+            <p>At Articore Group, I work across Redbubble and TeePublic. Before that, I helped modernize GetApp and build Software Advice at Gartner Digital Markets and G2. My work also includes mentoring engineers, collaborating directly with clients, and using AI tools with engineering judgment.</p>
+          </div>
         </div>
       </section>
 
@@ -249,7 +265,7 @@ export default function Home() {
               <p className="kicker">Selected work</p>
               <h2>Complex systems, made useful.</h2>
             </div>
-            <p>Selected product and platform work from enterprise SaaS, insurance, event registration, and software discovery.</p>
+            <p>Selected contributions across global e-commerce, software discovery, insurance, and event registration.</p>
           </div>
 
           <div className="projects-grid">
@@ -263,6 +279,7 @@ export default function Home() {
                 <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
                   {project.linkLabel} <ExternalIcon />
                 </a>
+                {project.secondaryHref && <a className="text-link secondary-project-link" href={project.secondaryHref} target="_blank" rel="noreferrer">{project.secondaryLabel} <ExternalIcon /></a>}
               </article>
             ))}
           </div>
@@ -284,7 +301,7 @@ export default function Home() {
           <div className="section-sticky">
             <p className="kicker">Experience</p>
             <h2>From hands-on builder to senior product engineer.</h2>
-            <p>Seven years of increasing ownership across architecture, delivery, mentoring, modernization, and cross-functional product work.</p>
+            <p>Building production software since 2019, with growing ownership across architecture, delivery, mentoring, and platform modernization.</p>
             <a className="text-link" href={cvHref} download>Full experience in CV <ArrowIcon /></a>
           </div>
           <div className="timeline">
@@ -374,7 +391,11 @@ export default function Home() {
                   <span className="recommendation-number">0{index + 1}</span>
                   <span className="recommendation-source">LinkedIn</span>
                 </div>
-                <blockquote>“{recommendation.quote}”</blockquote>
+                <blockquote>“{recommendation.quote.split(/(?<=[.!?])\s+/)[0]}”</blockquote>
+                <details className="recommendation-details">
+                  <summary>Read full recommendation</summary>
+                  <p>“{recommendation.quote}”</p>
+                </details>
                 <figcaption>
                   <span className="recommendation-avatar" aria-hidden="true">{recommendation.initials}</span>
                   <span>
