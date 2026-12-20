@@ -1,6 +1,10 @@
+import Image from "next/image";
+import { PortfolioMotion, ProjectExplorer } from "./portfolio-interactions";
+
 const projects = [
   {
     number: "01",
+    category: "E-commerce",
     company: "Articore Group · Redbubble & TeePublic",
     title: "Building the experience from discovery to checkout",
     summary:
@@ -16,6 +20,7 @@ const projects = [
   },
   {
     number: "02",
+    category: "SaaS",
     company: "Gartner Digital Markets",
     title: "Modernizing GetApp while keeping product delivery moving",
     summary:
@@ -29,6 +34,7 @@ const projects = [
   },
   {
     number: "03",
+    category: "SaaS",
     company: "G2 · Software Advice",
     title: "Reworking delivery around Vercel and GraphQL",
     summary:
@@ -42,6 +48,7 @@ const projects = [
   },
   {
     number: "04",
+    category: "SaaS",
     company: "MetaDesign · FINLEX",
     title: "Evolving a multi-service commercial insurance platform",
     summary:
@@ -55,6 +62,7 @@ const projects = [
   },
   {
     number: "05",
+    category: "Events",
     company: "MetaDesign · ShivYog",
     title: "Building a payments-enabled event platform from scratch",
     summary:
@@ -114,7 +122,7 @@ const skillGroups = [
   },
   {
     label: "Cloud & quality",
-    skills: ["AWS", "GCP", "Docker", "Kubernetes", "Heroku", "RSpec", "Cucumber", "Jest", "Cypress", "Datadog", "New Relic", "PostHog"],
+    skills: ["AWS", "DigitalOcean", "GCP", "Docker", "Kubernetes", "Heroku", "RSpec", "Cucumber", "Jest", "Cypress", "Datadog", "New Relic", "PostHog"],
   },
   {
     label: "Commerce & experimentation",
@@ -199,7 +207,9 @@ function ExternalIcon() {
 export default function Home() {
   return (
     <main>
+      <PortfolioMotion />
       <section className="hero" id="top">
+        <Image className="hero-art" src={`${basePath}/kashish-portrait-enhanced.png`} alt="Kashish Bhutani" fill priority sizes="(max-width: 760px) 270px, 48vw" />
         <div className="hero-grid" aria-hidden="true" />
         <nav className="nav shell" aria-label="Primary navigation">
           <a className="brand" href="#top" aria-label="Kashish Bhutani home">
@@ -218,12 +228,12 @@ export default function Home() {
 
         <div className="hero-content shell">
           <div className="hero-copy">
-            <div className="eyebrow"><span /> Senior Full-Stack Engineer · New Delhi</div>
-            <h1>Kashish Bhutani</h1>
-            <p className="hero-statement">Thoughtful systems. Useful products.</p>
+            <div className="eyebrow"><span /> Full-stack developer / End-to-end product engineering</div>
+            <p className="hero-statement">Full-stack engineer.<br />Product-minded builder.</p>
             <p className="hero-lede">
-              I build SaaS and e-commerce products with Ruby on Rails, React, Next.js, and AWS. Currently at Articore Group, working across Redbubble and TeePublic.
+              I turn complex systems into dependable products, from responsive interfaces and backend services to cloud infrastructure and production delivery.
             </p>
+            <h1>Kashish <span>Bhutani.</span></h1>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">Explore selected work <ArrowIcon /></a>
               <a className="button button-ghost" href={cvHref} download>Download CV</a>
@@ -234,14 +244,15 @@ export default function Home() {
               <a href="https://github.com/kashishbhutani" target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </div>
-
+          <a className="hero-current" href="#experience"><span>Currently building at</span><strong>Articore Group</strong><small>Redbubble &amp; TeePublic <ArrowIcon /></small></a>
+          <span className="hero-coordinate">New Delhi, India / Since 2019</span>
         </div>
       </section>
 
       <section className="signal-strip" aria-label="Career snapshot">
         <div className="shell signal-grid">
           <div><strong>Since 2019</strong><span>Building production software</span></div>
-          <div><strong>Rails + React</strong><span>Backend depth, full-stack delivery</span></div>
+          <div><strong>End-to-end delivery</strong><span>Interfaces, services, and cloud</span></div>
           <div><strong>SaaS + commerce</strong><span>Products across industries</span></div>
           <div><strong>New Delhi</strong><span>Based in India</span></div>
         </div>
@@ -249,10 +260,10 @@ export default function Home() {
 
       <section className="section about-section" id="about">
         <div className="shell about-layout">
-          <div><p className="kicker">About me</p><h2>A backend foundation.<br />A product perspective.</h2></div>
+          <div><p className="kicker">01 / The person behind the code</p><h2>Good software<br />starts with<br /><em>good questions.</em></h2></div>
           <div className="about-copy">
             <p>I&apos;m Kashish, a full-stack engineer based in New Delhi. Since 2019, I&apos;ve worked on software discovery, commercial insurance, event registration, and global e-commerce platforms.</p>
-            <p>My strongest ground is Ruby on Rails and backend architecture. I also work across React, Next.js, APIs, and cloud infrastructure to take a feature from solution design through release and production monitoring.</p>
+            <p>Ruby on Rails and backend architecture are my core expertise. My full-stack work spans React, Next.js, Node.js, APIs, and cloud services including AWS and DigitalOcean, taking products from solution design through release and production monitoring.</p>
             <p>At Articore Group, I work across Redbubble and TeePublic. Before that, I helped modernize GetApp and build Software Advice at Gartner Digital Markets and G2. My work also includes mentoring engineers, collaborating directly with clients, and using AI tools with engineering judgment.</p>
           </div>
         </div>
@@ -262,27 +273,34 @@ export default function Home() {
         <div className="shell">
           <div className="section-heading">
             <div>
-              <p className="kicker">Selected work</p>
-              <h2>Complex systems, made useful.</h2>
+              <p className="kicker">02 / Selected work</p>
+              <h2>Built for the<br /><em>real world.</em></h2>
             </div>
             <p>Selected contributions across global e-commerce, software discovery, insurance, and event registration.</p>
           </div>
 
-          <div className="projects-grid">
+          <ProjectExplorer categories={projects.map((project) => project.category)}>
             {projects.map((project) => (
               <article className={`project-card${project.featured ? " project-featured" : ""}`} key={project.number}>
+                <a className={`project-visual project-visual-${project.number}`} href={project.href} target="_blank" rel="noreferrer" aria-label={`Visit ${project.company}`}>
+                  <span className="project-visual-top"><span>{project.category}</span><span>{project.number} / 05</span></span>
+                  <strong>{project.number === "01" ? <>Redbubble<span>&amp; TeePublic</span></> : project.number === "02" ? "GetApp" : project.number === "03" ? <>Software<span>Advice.</span></> : project.number === "04" ? "FINLEX" : "ShivYog"}</strong>
+                  <span className="project-visual-bottom"><span>{new URL(project.href).hostname.replace("www.", "")}</span><ExternalIcon /></span>
+                </a>
+                <div className="project-body">
                 <div className="project-meta"><span>{project.number}</span><span>{project.company}</span></div>
                 <h3>{project.title}</h3>
                 <p>{project.summary}</p>
-                <p className="project-impact">{project.impact}</p>
+                <details className="project-details"><summary>Contributions</summary><p>{project.impact}</p></details>
                 <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
                   {project.linkLabel} <ExternalIcon />
                 </a>
                 {project.secondaryHref && <a className="text-link secondary-project-link" href={project.secondaryHref} target="_blank" rel="noreferrer">{project.secondaryLabel} <ExternalIcon /></a>}
+                </div>
               </article>
             ))}
-          </div>
+          </ProjectExplorer>
 
           <div className="more-work">
             <p>Also shipped</p>
@@ -299,8 +317,8 @@ export default function Home() {
       <section className="section experience-section" id="experience">
         <div className="shell experience-layout">
           <div className="section-sticky">
-            <p className="kicker">Experience</p>
-            <h2>From hands-on builder to senior product engineer.</h2>
+            <p className="kicker">03 / Experience</p>
+            <h2>A few stops.<br /><em>A lot built.</em></h2>
             <p>Building production software since 2019, with growing ownership across architecture, delivery, mentoring, and platform modernization.</p>
             <a className="text-link" href={cvHref} download>Full experience in CV <ArrowIcon /></a>
           </div>
@@ -324,10 +342,10 @@ export default function Home() {
         <div className="shell">
           <div className="section-heading skills-heading">
             <div>
-              <p className="kicker">Technical toolkit</p>
-              <h2>Depth where it matters. Range where it helps.</h2>
+              <p className="kicker">04 / The toolkit</p>
+              <h2>Ruby at heart.<br /><em>Full-stack by craft.</em></h2>
             </div>
-            <p>Strongest in backend architecture and Rails, with the full-stack range to own product outcomes end to end.</p>
+            <p>Ruby on Rails is my core expertise, complemented by hands-on experience across frontend development, backend services, and cloud infrastructure.</p>
           </div>
           <div className="skills-grid">
             {skillGroups.map((group, index) => (
@@ -378,8 +396,8 @@ export default function Home() {
         <div className="shell">
           <div className="section-heading recommendations-heading">
             <div>
-              <p className="kicker">LinkedIn recommendations</p>
-              <h2>Trusted by the people I&apos;ve built with.</h2>
+              <p className="kicker">05 / LinkedIn recommendations</p>
+              <h2>Good work.<br /><em>Better company.</em></h2>
             </div>
             <p>Selected endorsements from colleagues and collaborators across product engineering, platform modernization, and client delivery.</p>
           </div>
@@ -416,8 +434,8 @@ export default function Home() {
       <section className="contact-section" id="contact">
         <div className="contact-grid" aria-hidden="true" />
         <div className="shell contact-inner">
-          <p className="kicker">Let&apos;s build something that lasts</p>
-          <h2>Have a complex product problem?</h2>
+          <p className="kicker">06 / Start a conversation</p>
+          <h2>Good things<br />start with <em>hello.</em></h2>
           <p>I&apos;m always interested in thoughtful engineering conversations—especially around Rails, platform modernization, distributed systems, and product teams that care about craft.</p>
           <a className="contact-email" href="mailto:kashish.bhutani@yahoo.com">kashish.bhutani@yahoo.com <ArrowIcon /></a>
           <div className="contact-links">
