@@ -175,18 +175,20 @@ footer { background:#171b22; color:#b4bfcd; }
   .hero-grid { inset:14px 20px 20px; }
   .hero-art { width:220px !important; height:540px !important; right:0 !important; }
   .nav { height:78px; }
-  .hero .nav { padding-inline:16px; }
-  .nav-menu { position:fixed; z-index:30; top:16px; right:20px; }
-  .nav-shortcuts { display:flex; padding:3px; gap:2px; border:1px solid #171b2018; border-radius:5px; background:#f3f4f5ed; backdrop-filter:blur(16px); }
-  .nav-shortcuts a,.nav-shortcuts button { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:8px; font:.65rem/1.4 var(--mono); color:#4b5159; border:0; background:none; border-radius:2px; }
+  .hero .nav { padding-inline:0; }
+  .nav .brand-mark { width:44px; height:44px; }
+  .nav-menu { position:fixed; z-index:30; top:17px; left:80px; right:20px; }
+  .nav-shortcuts { display:flex; padding:0; gap:2px; border:1px solid #171b2018; border-radius:4px; background:#f3f4f5ed; backdrop-filter:blur(16px); }
+  .nav-shortcuts a,.nav-shortcuts button { display:inline-flex; align-items:center; justify-content:center; flex:1 0 auto; min-width:0; min-height:42px; padding:6px; font:.6rem/1.4 var(--mono); white-space:nowrap; color:#4b5159; border:0; background:none; border-radius:2px; }
+  .nav-shortcuts .shortcut-contact { color:var(--red); }
   .nav-shortcuts a[aria-current],.nav-shortcuts a:hover { color:var(--red); background:#bc28360c; }
-  .nav-shortcuts button { gap:8px; cursor:pointer; background:var(--ink); color:white; }
+  .nav-shortcuts button { gap:6px; cursor:pointer; background:var(--ink); color:white; }
   .nav-shortcuts button span { width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform .2s; }
   .nav-shortcuts button[aria-expanded="true"] span { transform:translateY(2px) rotate(225deg); }
   .nav-links { display:none; position:absolute; top:54px; right:0; left:auto; width:min(240px,calc(100vw - 40px)); flex-direction:column; align-items:stretch; padding:6px; box-shadow:0 8px 24px #171b2018; }
   .nav-links.is-open { display:flex; }
   .nav-links a { font-size:.75rem; padding:13px 14px; min-height:44px; }
-  .nav-links a[href="#work"],.nav-links a[href="#about"],.nav-links a[href="#skills"] { display:none; }
+  .nav-links a[href="#work"],.nav-links a[href="#about"],.nav-links a[href="#skills"],.nav-links a[href="#contact"] { display:none; }
   .hero-content { padding:25px 16px 110px; min-height:680px; }
   .eyebrow { font-size:.55rem; }
   .hero-statement { font-size:1.1rem; margin-top:24px; }
@@ -227,6 +229,7 @@ footer { background:#171b22; color:#b4bfcd; }
   .footer-inner { flex-direction:column; gap:12px; }
 }
 @media (max-width:360px) {
+  .nav-shortcuts a,.nav-shortcuts button { font-size:.55rem; padding-inline:4px; }
   .hero h1 { font-size:1.9rem; margin-top:40px; }
   .hero-art { width:140px !important; height:410px !important; right:0 !important; }
   .hero-content { min-height:760px; }

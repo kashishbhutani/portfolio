@@ -34,6 +34,7 @@ export function PortfolioNavigation() {
         <a href="#about" onClick={() => setOpen(false)}>About</a>
         <a href="#work" onClick={() => setOpen(false)}>Work</a>
         <a href="#skills" onClick={() => setOpen(false)}>Skills</a>
+        <a className="shortcut-contact" href="#contact" onClick={() => setOpen(false)}>Let&apos;s talk</a>
         <button ref={toggle} type="button" aria-expanded={open} aria-controls="section-navigation" onClick={() => setOpen(!open)}>More <span aria-hidden="true" /></button>
       </div>
       <div id="section-navigation" className={`nav-links${open ? " is-open" : ""}`} onClick={() => setOpen(false)}>
