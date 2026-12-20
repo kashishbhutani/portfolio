@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { PortfolioMotion, ProjectExplorer } from "./portfolio-interactions";
+import { PortfolioMotion, PortfolioNavigation, ProjectExplorer } from "./portfolio-interactions";
 
 const projects = [
   {
@@ -216,14 +216,7 @@ export default function Home() {
             <span className="brand-mark">KB</span>
             <span className="brand-name">Kashish Bhutani</span>
           </a>
-          <div className="nav-links">
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="#recommendations">Recommendations</a>
-            <a className="nav-contact" href="#contact">Let&apos;s talk</a>
-          </div>
+          <PortfolioNavigation />
         </nav>
 
         <div className="hero-content shell">
